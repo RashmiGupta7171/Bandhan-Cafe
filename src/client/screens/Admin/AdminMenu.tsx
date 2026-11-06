@@ -104,6 +104,7 @@ const AdminMenu: React.FC = () => {
     }
 
     try {
+      setLoading(true);
       const endpoint = editingItem
         ? `/api/admin/menu/items/${editingItem.id}`
         : "/api/admin/menu/items";
@@ -146,6 +147,8 @@ const AdminMenu: React.FC = () => {
       setIsAddingNew(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred");
+    } finally {
+      setLoading(false);
     }
   };
 

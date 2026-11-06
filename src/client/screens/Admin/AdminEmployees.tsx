@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { EmployeeTableLayout } from "../../components/Table";
+import { Loader } from "../../components/Loader";
 import { Employee } from "../../../types";
 
 const AdminEmployees: React.FC = () => {
   const [employees, setEmployees] = useState<Employee[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [editingEmployee, setEditingEmployee] = useState<Employee | null>(null);
   const [formData, setFormData] = useState({
@@ -31,6 +34,8 @@ const AdminEmployees: React.FC = () => {
         }
       } catch (error) {
         console.error("Error fetching employees:", error);
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -41,6 +46,7 @@ const AdminEmployees: React.FC = () => {
     e.preventDefault();
 
     try {
+      setSaving(true);
       if (editingEmployee) {
         // Update existing employee
         try {
@@ -90,6 +96,8 @@ const AdminEmployees: React.FC = () => {
       handleCloseModal();
     } catch (error) {
       console.error("Error saving employee:", error);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -361,6 +369,8 @@ const AdminEmployees: React.FC = () => {
           </div>
         </div>
       )}
+
+      {(loading || saving) && <Loader />}
     </>
   );
 };
