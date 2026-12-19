@@ -9,6 +9,7 @@ const AdminLayout: React.FC = () => {
   const adminLinks = [
     { path: PATHS.adminDashboard, label: "Dashboard" },
     { path: PATHS.adminCashflow, label: "Cashflow" },
+    { path: PATHS.adminSalary, label: "Staff Payments" },
     { path: PATHS.adminMenu, label: "Menu" },
     { path: PATHS.adminEmployees, label: "Employees" },
   ];

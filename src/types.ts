@@ -17,6 +17,15 @@ export type CashflowItem = {
   isDeleted?: boolean;
 };
 
+export type StaffPayment = {
+  id: number;
+  date: string;
+  name: string;
+  description: string;
+  type: "salary" | "personal";
+  amount: number;
+};
+
 export type MenuItem = {
   id: number;
   name: string;
