@@ -1,9 +1,18 @@
 import { CashflowItem } from "../../types";
 import { supabaseClient } from "../infra/supabase";
 
+const getSixtyDaysAgo = () => {
+  const date = new Date();
+  date.setUTCDate(date.getUTCDate() - 60);
+  return date.toISOString().slice(0, 10);
+};
+
 export class CashflowService {
   public async getAllCashFlow() {
-    return await supabaseClient.from("Cashflow").select("*");
+    return await supabaseClient
+      .from("Cashflow")
+      .select("*")
+      .gte("date", getSixtyDaysAgo());
   }
 
   public async getCashFlowByYear(year: string) {
