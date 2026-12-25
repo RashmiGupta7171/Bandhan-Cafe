@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import path from "path";
 import { createAndConfigureApp } from "./server/index";
+//import { createAndConfigureApp } from "./server/index";
 
 const PORT = process.env.PORT || 9000;
 

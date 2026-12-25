@@ -44,17 +44,32 @@ module.exports = {
       template: "./src/client/index.html",
     }),
   ],
-  devServer: {
-    proxy: [
-      {
-        context: ["/api", "/auth"],
-        target: "http://localhost:9000",
-      },
-    ],
-    historyApiFallback: {
-      disableDotRule: true,
+//   devServer: {
+//     proxy: [
+//       {
+//         context: ["/api", "/auth"],
+//         target: "http://localhost:9000",
+//       },
+//     ],
+//     historyApiFallback: {
+//       disableDotRule: true,
+//     },
+//     port: 3000,
+//     allowedHosts: ["web", "localhost"],
+//   },
+// };
+
+devServer: {
+  host: "127.0.0.1",
+  port: 8080,
+  proxy: [
+    {
+      context: ["/api", "/auth"],
+      target: "http://localhost:9000",
+      changeOrigin: true,
     },
-    port: 3000,
-    allowedHosts: ["web", "localhost"],
-  },
+  ],
+  historyApiFallback: true,
+  allowedHosts: ["localhost", "127.0.0.1"],
+},
 };
